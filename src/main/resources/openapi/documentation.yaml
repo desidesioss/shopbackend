@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: Kotlin Shop Backend API
+  version: 1.0.0
+  description: Минимальный backend для учебного проекта на Ktor.
+servers:
+  - url: http://localhost:8080
+paths:
+  /auth/register:
+    post:
+      summary: Регистрация пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              email: user@example.com
+              password: secret123
+      responses:
+        '201':
+          description: Пользователь создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /auth/login:
+    post:
+      summary: Авторизация
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Успешный вход
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /products:
+    get:
+      summary: Получить список товаров
+      responses:
+        '200':
+          description: Список товаров
+    post:
+      summary: Добавить товар (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Товар создан
+  /products/{id}:
+    get:
+      summary: Получить товар по ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Товар найден
+    put:
+      summary: Обновить товар (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Обновлено
+    delete:
+      summary: Удалить товар (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Удалено
+  /orders:
+    post:
+      summary: Создать заказ
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Заказ создан
+    get:
+      summary: История заказов пользователя
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Список заказов
+  /orders/{id}:
+    delete:
+      summary: Отменить заказ
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Заказ отменён
+  /stats/orders:
+    get:
+      summary: Статистика заказов (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Статистика
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      properties:
+        email: { type: string }
+        password: { type: string }
+    LoginRequest:
+      type: object
+      properties:
+        email: { type: string }
+        password: { type: string }
+    AuthResponse:
+      type: object
+      properties:
+        token: { type: string }
+        role: { type: string }

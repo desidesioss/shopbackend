@@ -1,0 +1,13 @@
+.gradle
+build
+out
+.git
+.github
+.idea
+*.iml
+Dockerfile*
+docker-compose*.yml
+README.md
+.env
+.env.*
+!/.env.example

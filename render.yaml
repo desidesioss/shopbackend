@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: kotlin-shop-backend
+    runtime: docker
+    plan: free
